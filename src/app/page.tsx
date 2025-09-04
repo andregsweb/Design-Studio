@@ -1,103 +1,86 @@
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { ModeToggle } from "@/components/mode-toggle";
+import Logo from "@/components/logo";
+import { BadgeCheckIcon, Mail } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="flex flex-row min-h-screen">
+      <aside className="flex flex-col gap-8 lg:justify-between p-10 w-full max-w-[368px] shrink-0">
+        <div className="flex flex-col h-full justify-between">
+          <div className="flex flex-col gap-20">
+            <div className="flex flex-row justify-between">
+              <Logo />
+              <ModeToggle />
+            </div>
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-2">
+                <h1> Helping founders <br />achieve  <em>greatness</em> </h1> 
+                <h2> We collaborate with startups and visionaries to turn bold ideas into impactful, conversion-driven design. </h2>
+              </div>
+              <div className="flex gap-2">
+                <Button size="lg"> Book a call</Button>
+                <Button variant="secondary" size="icon" className="size-10">
+                  <Mail />
+                </Button>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-col gap-2">
+            <Badge variant="secondary">
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+              <BadgeCheckIcon className="size-6" />
+              Development
+
+            </Badge>
+            <Badge variant="secondary" >
+
+              <BadgeCheckIcon className="size-6" />
+              UI
+
+            </Badge>
+            <Badge variant="secondary">
+
+              <BadgeCheckIcon />
+              Motion
+
+            </Badge>
+            <Badge variant="secondary">
+
+              <BadgeCheckIcon />
+              Research
+
+            </Badge>
+            <Badge variant="secondary" >
+
+              <BadgeCheckIcon />
+              3D
+
+            </Badge>
+
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </aside>
+      <section className="flex flex-col gap-2 p-10 w-full max-w-7xl">
+        <div className="flex flex-row gap-4 overflow-clip">
+          <Image width="400" height="400" src="/Projects/Image.jpg" alt=""></Image>
+          <Image width="400" height="400" src="/Projects/Image.jpg" alt=""></Image>
+          <Image width="400" height="400" src="/Projects/Image.jpg" alt=""></Image>
+        </div>
+        <div className="flex flex-row gap-4 overflow-clip">
+          <Image width="400" height="400" src="/Projects/Image.jpg" alt=""></Image>
+          <Image width="400" height="400" src="/Projects/Image.jpg" alt=""></Image>
+          <Image width="400" height="400" src="/Projects/Image.jpg" alt=""></Image>
+        </div>
+        <div className="flex flex-row gap-4 overflow-clip">
+          <Image width="400" height="400" src="/Projects/Image.jpg" alt=""></Image>
+          <Image width="400" height="400" src="/Projects/Image.jpg" alt=""></Image>
+          <Image width="400" height="400" src="/Projects/Image.jpg" alt=""></Image>
+        </div>
+      </section>
+
+    </main>
   );
 }
